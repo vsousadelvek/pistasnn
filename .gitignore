@@ -1,0 +1,24 @@
+# Ambientes e caches
+.venv/
+.uv-cache/
+.uv-python/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Dados (regeneráveis pelos scripts em scripts/ e src/pistasnn/data/)
+data/
+
+# Artefatos pesados de treino (métricas .json e figuras ficam versionadas)
+results/**/*.pt
+results/**/*.pth
+results/**/*.tmp
+results/wandb/
+
+# Manuscrito (fora do repositório público até o aceite)
+paper/
+
+# Diversos
+*.log
+.DS_Store
+Thumbs.db

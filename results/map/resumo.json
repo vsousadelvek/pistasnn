@@ -1,0 +1,17 @@
+{
+ "celula": {
+  "lon0": -57.0,
+  "lat0": -7.5
+ },
+ "limiar": 0.32,
+ "janelas_avaliadas": 7569,
+ "deteccoes": 103,
+ "por_categoria": {
+  "nova_candidata": 69,
+  "conhecida_nao_registrada": 26,
+  "registrada": 8
+ },
+ "pistas_nao_reg_conhecidas_na_celula": 31,
+ "encontradas": 16,
+ "recall_celula": 0.516
+}
