@@ -4,8 +4,10 @@ Pipeline reproduzível para detectar pistas de pouso em imagens Sentinel-2 (10 m
 Amazônia Legal usando **Spiking Neural Networks** (snnTorch), com baseline CNN
 equivalente, treinado exclusivamente com **dados públicos**:
 
-- **Rótulos positivos**: pistas mapeadas pelo MapBiomas, pistas do OpenStreetMap
-  (`aeroway=runway`) e aeródromos registrados na ANAC.
+- **Rótulos positivos**: pistas mapeadas pelo MapBiomas (registradas e não
+  registradas), pistas ilegais da investigação NYT/The Intercept (Earth
+  Genome) e aeródromos registrados na ANAC. (O módulo OSM/Overpass existe em
+  `src/pistasnn/data/osm.py`, mas não é usado como fonte de rótulo no artigo.)
 - **Verificação de clandestinidade**: pista detectada que não consta no cadastro
   de aeródromos da ANAC ⇒ candidata a pista não registrada (clandestina).
 - **Imagens**: Sentinel-2 L2A via STAC (Element84 Earth Search, acesso anônimo).

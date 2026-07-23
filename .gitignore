@@ -18,6 +18,9 @@ results/wandb/
 # Manuscrito (fora do repositório público até o aceite)
 paper/
 
+# Pacotes de entrega (zips e artefatos pesados)
+entrega/
+
 # Diversos
 *.log
 .DS_Store
