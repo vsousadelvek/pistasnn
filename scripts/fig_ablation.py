@@ -36,11 +36,36 @@ def main() -> None:
 
     fig, ax = plt.subplots(figsize=(5.6, 3.9), dpi=300)
 
+    # pontos multi-semente exibem MÉDIA de 3 sementes ± 1 dp (N6 do revisor)
+    import numpy as _np
+
+    seeds = {
+        2: ["snn-t2", "snn-t2-s43", "snn-t2-s44"],
+        4: ["snn-v2", "snn-v2-s43", "snn-v2-s44"],
+    }
+    err = {}
+    for t, dirs in seeds.items():
+        vals = [load(d) for d in dirs]
+        serie_t[t] = {
+            "auc": float(_np.mean([v["auc"] for v in vals])),
+            "uj": float(_np.mean([v["uj"] for v in vals])),
+            "f1": serie_t[t]["f1"],
+        }
+        err[t] = float(_np.std([v["auc"] for v in vals], ddof=1))
+    cnn_vals = [load(d)["auc"] for d in ("ann", "ann-s43", "ann-s44")]
+    cnn = {**cnn, "auc": float(_np.mean(cnn_vals))}
+    cnn_err = float(_np.std(cnn_vals, ddof=1))
+
     ts = sorted(serie_t)
     xs = [serie_t[t]["uj"] for t in ts]
     ys = [serie_t[t]["auc"] for t in ts]
     ax.plot(xs, ys, "-", color=AZUL, lw=1.6, zorder=3)
     ax.scatter(xs, ys, s=46, color=AZUL, zorder=4, label="SNN (fp32 + PLIF)")
+    for t in err:
+        ax.errorbar(serie_t[t]["uj"], serie_t[t]["auc"], yerr=err[t],
+                    fmt="none", ecolor=AZUL, elinewidth=1.2, capsize=3, zorder=3)
+    ax.errorbar(cnn["uj"], cnn["auc"], yerr=cnn_err,
+                fmt="none", ecolor="black", elinewidth=1.2, capsize=3, zorder=3)
     desloc = {2: (2, 10), 4: (-2, 10), 6: (16, -20), 8: (0, 10)}
     for t in ts:
         ax.annotate(
