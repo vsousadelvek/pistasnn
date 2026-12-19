@@ -7,7 +7,7 @@ __pycache__/
 .ipynb_checkpoints/
 
 # Dados (regeneráveis pelos scripts em scripts/ e src/pistasnn/data/)
-data/
+/data/
 
 # Artefatos pesados de treino (métricas .json e figuras ficam versionadas)
 results/**/*.pt

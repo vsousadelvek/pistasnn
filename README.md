@@ -19,8 +19,9 @@ equivalente, treinado exclusivamente com **dados públicos**:
 python -m uv venv .venv --python 3.12
 python -m uv pip install -p .venv -e .
 
-# 1. baixar rótulos públicos (ANAC, OSM, MapBiomas)
-.venv\Scripts\python -m pistasnn.data.download_labels
+# 1. baixar rótulos públicos (ANAC, NYT/Intercept; MapBiomas requer download
+#    manual na plataforma — ver "Dados e fontes" — e --mapbiomas-dir)
+.venv\Scripts\python -m pistasnn.data.download_labels --mapbiomas-dir data\raw\mapbiomas
 
 # 2. construir amostras (positivos + negativos estratificados, split espacial)
 .venv\Scripts\python -m pistasnn.data.sampling
