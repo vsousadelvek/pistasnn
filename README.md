@@ -51,13 +51,30 @@ paper/              manuscrito (LaTeX)
 Split **espacial em blocos de 1°×1°** (não aleatório por amostra) para evitar
 vazamento entre chips vizinhos da mesma região.
 
-## Licenças e dados de terceiros
+## Dados e fontes
 
-Código sob licença MIT (arquivo `LICENSE`). Os dados usados são de terceiros,
-baixados em tempo de execução das fontes originais e sujeitos às suas
-licenças: MapBiomas (CC-BY), NYT/Intercept via Earth Genome (CC BY 4.0),
-ANAC (dados abertos gov.br) e Sentinel-2 (termos Copernicus). Este
-repositório não redistribui esses dados; os scripts os reconstroem.
+Código sob licença MIT (arquivo `LICENSE`). Todos os dados são públicos e
+baixados em tempo de execução das fontes originais — este repositório não os
+redistribui; os scripts os reconstroem.
+
+| Fonte | Uso no pipeline | Acesso | Licença |
+|---|---|---|---|
+| **MapBiomas — Pistas de Pouso** (Solved/MapBiomas, v2.1) | Polígonos de pistas registradas e não registradas na Amazônia Legal (interpretação visual de imagem de alta resolução; referência 2024) | [plataforma.brasil.mapbiomas.org](https://plataforma.brasil.mapbiomas.org/) → Camadas adicionais → Infraestrutura → 6.1 Aeroviário | CC BY-SA |
+| **ANAC — dados abertos** | Listas de aeródromos públicos e privados (CSV/JSON) — referência de "pista registrada" | [sistemas.anac.gov.br/dadosabertos/Aerodromos](https://sistemas.anac.gov.br/dadosabertos/Aerodromos/) | dados abertos gov.br |
+| **NYT/Intercept — Earthrise Media** | 1.269 pistas clandestinas verificadas em reportagem (CSV/GeoJSON) | [github.com/earthrise-media/mining-detector → `data/airstrips`](https://github.com/earthrise-media/mining-detector/tree/main/data/airstrips) | CC BY 4.0 |
+| **Sentinel-2 L2A (Copernicus/ESA)** | Chips de 10 m, bandas B02/B03/B04/B08 — via STAC | [earth-search.aws.element84.com/v1](https://earth-search.aws.element84.com/v1) | termos Copernicus |
+| **OpenStreetMap** | Módulo de apoio (`osm.py`); não é fonte de rótulo no artigo | Overpass API | ODbL |
+
+Citações sugeridas:
+
+- MapBiomas: `Projeto MapBiomas — Mapa de Pistas de Pouso da Amazônia (v2.1),
+  acessado em <data> via plataforma.brasil.mapbiomas.org`
+- NYT/Intercept: `The Intercept Brasil & The New York Times (2022). Pistas
+  clandestinas na Amazônia Legal — dados via Earthrise Media
+  (github.com/earthrise-media/mining-detector, CC BY 4.0)`
+- ANAC: `ANAC. Listas de aeródromos públicos e privados — dados abertos (CSV/JSON)`
+- Sentinel-2: `Copernicus Sentinel-2, European Space Agency (dados via
+  Element84 Earth Search STAC)`
 
 ## Energia (SNN vs ANN)
 
